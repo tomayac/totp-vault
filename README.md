@@ -95,6 +95,16 @@ backups. **Get icons** fetches favicons from [icon.horse][icon-horse], which
 sends it the websites you use. Under **⋯**, you can set a token's website, fetch
 its icon again, or choose your own image.
 
+## App icon
+
+The app's own icon is `icon.svg`. Windows shows installed apps at 16 to 64
+pixels, in the taskbar, Start, and Alt+Tab, where the thin ring of `icon.svg`
+blurs. For those sizes, the manifest lists PNGs rendered from `icon-small.svg`,
+which has a thicker ring, a stronger track, and a larger keyhole, each at its
+exact size. The manifest lists only PNGs: Chrome rasterizes an SVG with
+`"sizes": "any"` for every size it installs, small ones included. Render the
+PNGs again whenever either SVG changes.
+
 ## Hosting
 
 The app is a static site: serve the folder from any HTTPS origin, or from

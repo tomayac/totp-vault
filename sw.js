@@ -4,7 +4,7 @@
  */
 
 // Bump `CACHE` whenever any of `ASSETS` changes, so installed copies update.
-const CACHE = 'totp-vault-v16';
+const CACHE = 'totp-vault-v17';
 const ASSETS = [
   './',
   './index.html',
@@ -24,6 +24,13 @@ const ASSETS = [
   './vendor/jsQR.js',
   './manifest.webmanifest',
   './icon.svg',
+  './icon-16.png',
+  './icon-20.png',
+  './icon-24.png',
+  './icon-32.png',
+  './icon-40.png',
+  './icon-48.png',
+  './icon-64.png',
   './icon-192.png',
   './icon-512.png',
   './icon-maskable-512.png',

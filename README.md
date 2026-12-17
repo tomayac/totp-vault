@@ -97,13 +97,18 @@ its icon again, or choose your own image.
 
 ## App icon
 
-The app's own icon is `icon.svg`. Windows shows installed apps at 16 to 64
-pixels, in the taskbar, Start, and Alt+Tab, where the thin ring of `icon.svg`
-blurs. For those sizes, the manifest lists PNGs rendered from `icon-small.svg`,
-which has a thicker ring, a stronger track, and a larger keyhole, each at its
-exact size. The manifest lists only PNGs: Chrome rasterizes an SVG with
-`"sizes": "any"` for every size it installs, small ones included. Render the
-PNGs again whenever either SVG changes.
+The app's own icon is `icon.svg`, drawn with a thick ring and a large keyhole
+so it stays sharp at the 16 to 64 pixels where Windows shows installed apps, in
+the taskbar, Start, and Alt+Tab. Chrome builds the Windows shortcut icon by
+scaling the largest icon down, so the design itself has to hold up at those
+sizes.
+
+The manifest lists only PNGs, each rendered from `icon.svg` at its exact size:
+Chrome rasterizes an SVG with `"sizes": "any"` for every size it installs,
+which leaves no say over the small sizes. `apple-touch-icon.png` and
+`icon-maskable-512.png` use the same drawing on a square background, the
+maskable one scaled to 85% so it clears a circle mask. Render all PNGs again
+whenever `icon.svg` changes.
 
 ## Hosting
 
